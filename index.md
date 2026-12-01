@@ -1,59 +1,48 @@
 ---
-# Feel free to add content and custom Front Matter to this file.
-# To modify the layout, see https://jekyllrb.com/docs/themes/#overriding-theme-defaults
-layout: about #home il layout home ti mette la lista di pagine
-image_base: /assets/image27/logo/
-title: Winter Workshop on Complex Systems 2027
-
+layout: about
+title: Winter Workshop on Complex Systems
 ---
 
-<style>
-    body {
-      text-align: justify;
-    }
-</style>
+{% assign sorted_editions = site.editions | sort: "year" %}
+{% assign next = sorted_editions | where: "upcoming", true | first %}
+{% assign past = sorted_editions | where_exp: "e", "e.upcoming != true" %}
 
 <center>
-  <img src="{{ page.image_base }}WWCS27_logo.png" style="width: 50%;" />
+  <img src="{{ '/assets/WWCS_10Years_White.png' | relative_url }}" alt="WWCS logo" style="width: 45%;" />
 </center>
 
-The **Winter Workshop on Complex Systems** is a one-week event where young researchers worldwide come together to work on interdisciplinary projects  in the field of complex systems.
+The **Winter Workshop on Complex Systems (WWCS)** is a week-long, self-organised workshop where early-career researchers from all over the world come together to work on novel, interdisciplinary projects in complexity science.
 
-**The primary focus of the workshop is for participants to engage into novel research projects.**
+Around fifty participants, mostly PhD students, propose and develop research projects, learn from invited speakers, and present their preliminary results at the end of the week. Projects born at the workshop have led to [publications]({{ '/outputs/' | relative_url }}).
 
-The workshop already has a long history — you can learn more about its journey in the [About](https://wwcs2026.github.io/about) section — and 2027 will mark its 13th edition. The upcoming event will be held in [Le Clos du Vas](https://archipel-vacances.fr/le-clos-du-vas/) (Briançon, France) from **the 17th to the 22nd of January 2027**. Previously, it has been hosted in and [Mallorca](https://wwcs2026.github.io/), [Lombardy](https://wwcs2025.github.io/), [La Vall d'en Bas](https://wwcs2024.github.io/), [Amsterdam](https://wwcs2023.github.io/), [Besançon](https://wwcs2022.github.io/), [Charmey](https://wwcs2020.github.io/), Zakopane, [Utrecht](https://wwcs2018.github.io/), [Petnica](https://wwcs2017ed.wixsite.com/wwcs), Madrid, and Brussels. 
+The workshop was created by early-career researchers. Each edition is run by an organizing committee that includes former participants, with support from a [steering committee]({{ '/people/' | relative_url }}) whose members rotate.
 
-# Important Dates
+{% if next %}
+<div class="next-edition">
+  <p class="next-edition-label">Next edition</p>
+  <p class="next-edition-title"><a href="{{ next.url | relative_url }}">WWCS {{ next.year }} · {{ next.city }}, {{ next.country }}</a></p>
+  <p>{{ next.dates }}{% if next.venue %} · {{ next.venue }}{% endif %}</p>
+  <p><a class="next-edition-button" href="{{ next.website }}">Go to the {{ next.year }} website</a></p>
+</div>
+{% endif %}
 
-## Workshop Dates:
+## In numbers
 
--   **17th to 22nd of January 2027**
+<ul class="stats">
+  <li><strong>~50</strong> participants per edition (current target)</li>
+  <li><strong>8</strong> host countries</li>
+  <li><strong>2022</strong> Complex Systems Society Service Award</li>
+</ul>
 
-## Applications:
+Read more [about the workshop]({{ '/about/' | relative_url }}), browse [all past editions]({{ '/editions/' | relative_url }}), or see the research that came out of it in [Outputs]({{ '/outputs/' | relative_url }}).
 
-- Start of applications: **14/09/2026**
-- Deadline for applications: <del>04/10/2026</del> **EXTENDED UNTIL October 11th (23:59 CEST)**
-- Notification of acceptance: **06/11/2026**
+## Contact
 
-<!--As applications are now closed,--> Further information regarding the procedure is available in the [Application](https://wwcs2027.github.io/application) section.
+Write to the steering committee at [wwcs.steering@proton.me](mailto:wwcs.steering@proton.me).
 
-
-# Contacts
-
-Email us at: [wwcs2027@gmail.com](mailto:wwcs2076@gmail.com)
-
-[Follow us at Bluesky!](https://bsky.app/profile/wwcs.bsky.social)
-
- <!-- Twitter: "@winter_complex" -->
+[Follow us on Bluesky!](https://bsky.app/profile/wwcs.bsky.social)
 
 <center>
-
 <script src="https://cdn.jsdelivr.net/npm/bsky-embed/dist/bsky-embed.es.js" async></script>
-<bsky-embed  
-  username="wwcs.bsky.social"  
-  limit="2">  
-</bsky-embed>
-
-<!-- <a class="twitter-timeline" data-width="300" data-height="550" href="https://twitter.com/winter_complex">Tweets by wwcs</a> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>  -->
-
+<bsky-embed username="wwcs.bsky.social" limit="2"></bsky-embed>
 </center>

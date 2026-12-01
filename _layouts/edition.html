@@ -1,0 +1,76 @@
+---
+layout: page
+---
+{% comment %}
+  Layout for edition pages: renders the page's front matter (see _editions/*.md)
+  around the page's own text.
+{% endcomment %}
+{% assign e = page %}
+
+{% if e.upcoming %}
+<p class="edition-upcoming">This is the upcoming edition. Applications, program and practical information are on <a href="{{ e.website }}">the {{ e.year }} edition website</a>.</p>
+{% endif %}
+
+<dl class="edition-facts">
+  {% if e.number %}<dt>Edition</dt><dd>{{ e.number }}</dd>{% endif %}
+  <dt>Dates</dt><dd>{{ e.dates }}</dd>
+  <dt>Location</dt><dd>{{ e.location }}</dd>
+  {% if e.venue %}<dt>Venue</dt><dd>{% if e.venue_url %}<a href="{{ e.venue_url }}">{{ e.venue }}</a>{% else %}{{ e.venue }}{% endif %}</dd>{% endif %}
+  {% if e.participants %}<dt>Participants</dt><dd>{{ e.participants }}</dd>{% endif %}
+  {% if e.website %}<dt>Website</dt><dd><a href="{{ e.website }}">{{ e.website_label | default: e.website }}</a></dd>{% endif %}
+</dl>
+
+{{ content }}
+
+{% if e.speakers %}
+<h2>Invited speakers</h2>
+<ul class="edition-list">
+{% for s in e.speakers %}<li>{% if s.name %}<strong>{{ s.name }}</strong>{% if s.affiliation %} ({{ s.affiliation }}){% endif %}{% if s.talk %}: <em>{{ s.talk }}</em>{% endif %}{% else %}<strong>{{ s }}</strong>{% endif %}</li>
+{% endfor %}
+</ul>
+{% endif %}
+
+{% if e.organizing %}
+<h2>Organizing committee</h2>
+{% include person-grid.html people=e.organizing %}
+{% endif %}
+
+{% if e.steering %}
+<h2>Steering committee</h2>
+{% include person-grid.html people=e.steering %}
+{% endif %}
+
+{% if e.advisory %}
+<h2>Advisory board</h2>
+<ul class="edition-list">{% for p in e.advisory %}<li>{% if p.name %}{{ p.name }}{% if p.affiliation %} ({{ p.affiliation }}){% endif %}{% else %}{{ p }}{% endif %}</li>{% endfor %}</ul>
+{% endif %}
+
+{% if e.projects %}
+<h2>Projects</h2>
+<ul class="edition-list">
+{% for pr in e.projects %}<li>{% if pr.title %}<strong>{{ pr.title }}</strong>{% if pr.team %}<br><span class="edition-team">{{ pr.team }}</span>{% endif %}{% else %}<strong>{{ pr }}</strong>{% endif %}</li>
+{% endfor %}
+</ul>
+{% endif %}
+
+{% if e.sponsors %}
+<h2>Sponsors and supporters</h2>
+<p>{{ e.sponsors | join: " · " }}</p>
+{% endif %}
+
+{% if e.photos %}
+<h2>Photos</h2>
+<div class="edition-photos">
+{% for ph in e.photos %}<figure><img src="{{ ph.src | relative_url }}" alt="{{ ph.caption }}" loading="lazy" />{% if ph.caption %}<figcaption>{{ ph.caption }}</figcaption>{% endif %}</figure>
+{% endfor %}
+</div>
+{% endif %}
+
+<p class="edition-nav">
+{% assign sorted = site.editions | sort: "year" %}
+{% for ed in sorted %}{% if ed.year == e.year %}{% assign idx = forloop.index0 %}{% endif %}{% endfor %}
+{% assign prev_i = idx | minus: 1 %}{% assign next_i = idx | plus: 1 %}
+{% if idx > 0 %}{% assign prev = sorted[prev_i] %}<a href="{{ prev.url | relative_url }}">← {{ prev.year }} · {{ prev.city }}</a>{% endif %}
+<a href="{{ '/editions/' | relative_url }}">All editions</a>
+{% if sorted[next_i] %}{% assign nxt = sorted[next_i] %}<a href="{{ nxt.url | relative_url }}">{{ nxt.year }} · {{ nxt.city }} →</a>{% endif %}
+</p>

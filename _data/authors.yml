@@ -3,8 +3,8 @@
 # You can change `author1` to your shortname.
 author1:
   # Replace <...> with your own (remove the < >)
-  name:              wwcs2026
-  email:             wwcs2026@gmail.com
+  name:              WWCS Steering Committee
+  email:             wwcs.steering@proton.me
 
   # Used at the bottom of each page and at the top of the `about` layout
   # Markdown enabled, can use multiple paragraphs (enabled by `|`)
@@ -27,7 +27,7 @@ author1:
   # Comment/uncommet to show/hide. Rearrange to change the order in which they appear.
   social:
     twitter:         winter_complex
-    github:          wwcs2026
+    github:          Winter-Workshop-Complex-Systems
     linkedin:        winter-workshop-on-complex-systems
     # download:        <url>
     # email:           <mail@domain.tld>
