@@ -1,1 +1,150 @@
 // You can add CSS rules here that will be inlucded in Hydejack's CSS file
+
+// ---- People grids ---------------------------------------------------------
+.person-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1.5rem 1rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.person {
+  text-align: center;
+
+  img, .person-initials {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto .5rem;
+    display: block;
+  }
+
+  .person-initials {
+    line-height: 120px;
+    font-size: 2.5rem;
+    background: rgba(128, 128, 128, .15);
+    opacity: .8;
+  }
+
+  p { margin: 0; }
+  .person-name { font-weight: bold; line-height: 1.3; }
+  .person-affiliation { font-size: .8rem; opacity: .75; line-height: 1.3; margin-top: .25rem; }
+}
+
+.name-list { line-height: 1.9; }
+
+.committee-table {
+  td:first-child { white-space: nowrap; vertical-align: top; }
+}
+
+// ---- Editions -------------------------------------------------------------
+.edition-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.edition-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  border: 1px solid rgba(128, 128, 128, .3);
+  border-radius: 10px;
+  text-decoration: none;
+  border-bottom-width: 1px;
+  transition: transform .15s ease, border-color .15s ease;
+
+  &:hover { transform: translateY(-3px); border-color: currentColor; }
+}
+
+.edition-card-upcoming { border-width: 2px; border-color: currentColor; }
+.edition-card-year { font-size: 1.6rem; font-weight: bold; line-height: 1.2; }
+.edition-card-place { margin-top: .25rem; }
+.edition-card-meta { font-size: .8rem; opacity: .7; margin-top: .25rem; }
+
+.edition-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: .35rem 1.25rem;
+  margin: 1rem 0 2rem;
+
+  dt { font-weight: bold; }
+  dd { margin: 0; }
+}
+
+.edition-upcoming,
+.next-edition,
+.featured-output {
+  padding: 1rem 1.25rem;
+  border-left: 4px solid currentColor;
+  background: rgba(128, 128, 128, .08);
+  border-radius: 0 8px 8px 0;
+  margin: 1.5rem 0;
+
+  p { margin: .25rem 0; }
+}
+
+.edition-list li { margin-bottom: .5rem; }
+.edition-team { font-size: .85rem; opacity: .8; }
+
+.edition-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+
+  figure { margin: 0; }
+  img { width: 100%; height: 200px; object-fit: cover; border-radius: 6px; }
+  figcaption { font-size: .8rem; opacity: .75; margin-top: .25rem; }
+}
+
+.edition-nav {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 3rem;
+  font-size: .9rem;
+}
+
+// ---- Home -----------------------------------------------------------------
+.next-edition-label { text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; opacity: .7; }
+.next-edition-title { font-size: 1.3rem; font-weight: bold; }
+.next-edition-button { font-weight: bold; }
+
+.stats {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+
+  li { margin: 0; }
+  strong { display: block; font-size: 1.6rem; line-height: 1.2; }
+}
+
+// ---- Outputs --------------------------------------------------------------
+.publication-list li { margin-bottom: .9rem; }
+
+// ---- Sidebar logo ---------------------------------------------------------
+// Show the full logo (no circular crop) with a thin white outline,
+// so the black ring stays visible on the dark sidebar.
+.sidebar-about .avatar {
+  border-radius: 0;
+  background: none;
+  width: 130px;
+  height: auto;
+  filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff);
+}
+
+// ---- Work-in-progress banner (home page) ----------------------------------
+.wip-banner {
+  text-align: center;
+  font-weight: bold;
+  letter-spacing: .1em;
+  padding: .75rem 1rem;
+  border: 2px dashed currentColor;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}

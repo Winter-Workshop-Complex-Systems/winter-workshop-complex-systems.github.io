@@ -1,0 +1,21 @@
+{% comment %}
+  Renders a grid of people.
+  include.people: list of entries, each either a name string or {name, affiliation}.
+  Photo, url and fallback affiliation come from _data/people.yml.
+{% endcomment %}
+<div class="person-grid">
+{% for entry in include.people %}
+  {% if entry.name %}{% assign pname = entry.name %}{% assign paff = entry.affiliation %}{% else %}{% assign pname = entry %}{% assign paff = nil %}{% endif %}
+  {% assign pdata = site.data.people[pname] %}
+  {% unless paff %}{% assign paff = pdata.affiliation %}{% endunless %}
+  <div class="person">
+    {% if pdata.photo %}
+      <img src="{{ pdata.photo | relative_url }}" alt="{{ pname }}" loading="lazy" />
+    {% else %}
+      <span class="person-initials" aria-hidden="true">{{ pname | slice: 0 }}</span>
+    {% endif %}
+    <p class="person-name">{% if pdata.url %}<a href="{{ pdata.url }}">{{ pname }}</a>{% else %}{{ pname }}{% endif %}</p>
+    {% if paff %}<p class="person-affiliation">{{ paff }}</p>{% endif %}
+  </div>
+{% endfor %}
+</div>

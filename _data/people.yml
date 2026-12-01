@@ -1,0 +1,81 @@
+# One entry per person, keyed by the exact name used in _editions/*.md.
+# photo: path under /assets/people/ (optional)
+# affiliation: shown when an edition lists the person without an affiliation (optional)
+# url: personal page (optional)
+# Affiliations are copied as written on the most recent committee page they appear on;
+# see SOURCES.md.
+
+# --- From the 2027 committees page (committees.md in this repo before the redesign) ---
+"Emma Fraxanet":
+  photo: /assets/people/emma-fraxanet.jpg
+  affiliation: Universidad Pompeu Fabra, Barcelona, Spain
+  url: https://emmafrax.github.io/
+"Elena Candellone":
+  photo: /assets/people/elena-candellone.jpeg
+  affiliation: Utrecht University, The Netherlands
+  url: https://elenacandellone.github.io/
+"Jaume Llabrés":
+  photo: /assets/people/jaume-llabres-rubio.jpg
+  affiliation: IFISC, Balearic Islands, Spain
+"Pedro Jiménez González":
+  photo: /assets/people/pedro-jimenez-gonzalez.jpg
+  affiliation: IFISC, Balearic Islands, Spain
+"Sara Oliver Bonafoux":
+  photo: /assets/people/sara-oliver-bonafoux.jpg
+  affiliation: IFISC, Balearic Islands, Spain
+"Leonardo Federici":
+  photo: /assets/people/leonardo-federici.jpg
+  affiliation: NetSI, Northeastern University London, UK
+"Natalia Briñas-Pascual":
+  photo: /assets/people/natalia-brinas-pascual.png
+  affiliation: University Carlos III, Madrid, Spain
+"Sara Linde Neven":
+  photo: /assets/people/sara-linde-neven.jpeg
+  affiliation: University of Amsterdam, The Netherlands
+"Pablo Rosillo-Rodes":
+  photo: /assets/people/pablo-rosillo-rodes.jpg
+  affiliation: IFISC, Balearic Islands, Spain
+"Irene Ferri":
+  photo: /assets/people/irene-ferri.jpeg
+  affiliation: NetSI Roux, Northeastern University, Portland, US
+"Beatriz Arregui":
+  photo: /assets/people/beatriz-arregui.jpeg
+  affiliation: CHuB, Fondazione Bruno Kessler
+"Emile Emery":
+  photo: /assets/people/emile-emery.jpg
+  affiliation: LIED, Université Paris Cité, CNRS
+"Juan Antonio García":
+  photo: /assets/people/juan-antonio-garcia.jpg
+  affiliation: IFISC, Balearic Islands, Spain
+"Eleonora Gatti":
+  photo: /assets/people/eleonora-gatti.jpg
+  affiliation: University of Konstanz
+"Sara Ghivarello":
+  photo: /assets/people/sara-ghivarello.jpeg
+  affiliation: Department of Mathematics, Universidad Carlos III de Madrid
+"Carlotta Nunzi":
+  photo: /assets/people/carlotta-nunzi.jpeg
+  affiliation: IFISC, Balearic Islands, Spain
+
+# --- From the 2026 committees page (wwcs2026.github.io/committees) ---
+"Fernando Diaz Diaz":
+  photo: /assets/people/fernando-diaz-diaz.png
+  affiliation: University Carlos III, Madrid, Spain
+"Miguel Ángel González Casado":
+  photo: /assets/people/miguel-angel-gonzalez-casado.png
+  affiliation: Universidad Carlos III Madrid, Spain
+"Ariadna Fosch Muntané":
+  photo: /assets/people/ariadna-fosch-muntane.jpeg
+  affiliation: BIFI, Zaragoza, Spain
+"Adam Finnemann":
+  photo: /assets/people/adam-finnemann.png
+  affiliation: University van Amsterdam, The Netherlands
+"Andrés Guzman":
+  photo: /assets/people/andres-guzman.jpg
+  affiliation: NetSI, Northeastern University London, UK
+"Elena García de Lamo":
+  photo: /assets/people/elena-garcia-de-lamo.jpg
+  affiliation: Universitat Politècnica de Catalunya, Barcelona, Spain
+"Jaume Llabrés Rubio":
+  photo: /assets/people/jaume-llabres-rubio.jpg
+  affiliation: IFISC, Balearic Islands, Spain
