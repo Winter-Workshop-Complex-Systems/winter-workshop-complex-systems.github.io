@@ -137,3 +137,14 @@
   height: auto;
   filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff);
 }
+
+// ---- Work-in-progress banner (home page) ----------------------------------
+.wip-banner {
+  text-align: center;
+  font-weight: bold;
+  letter-spacing: .1em;
+  padding: .75rem 1rem;
+  border: 2px dashed currentColor;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}

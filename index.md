@@ -7,6 +7,8 @@ title: Winter Workshop on Complex Systems
 {% assign next = sorted_editions | where: "upcoming", true | first %}
 {% assign past = sorted_editions | where_exp: "e", "e.upcoming != true" %}
 
+<p class="wip-banner">WORK IN PROGRESS</p>
+
 <center>
   <img src="{{ '/assets/WWCS_10Years_White.png' | relative_url }}" alt="WWCS logo" style="width: 45%;" />
 </center>
